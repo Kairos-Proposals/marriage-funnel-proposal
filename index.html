@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>結婚相談所 ファネルLP 制作提案書 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #E07830;
+  --orange-light: rgba(224,120,48,0.1);
+  --orange-border: rgba(224,120,48,0.25);
+  --warm: #FDF8F2;
+  --cream: #FAF4EA;
+  --white: #FFFFFF;
+  --navy: #1A2438;
+  --gray: #6A6258;
+  --stone: #E8E0D0;
+  --text: #1A1410;
+  --pink: #E87890;
+  --pink-light: rgba(232,120,144,0.1);
+  --pink-border: rgba(232,120,144,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--warm); color:var(--text); overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg, #FDE8EE 0%, #FDF0F5 40%, #FEF0E8 100%);
+  min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:80px 28px 64px; position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 70% 20%, rgba(232,120,144,0.12) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-top {
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--orange), var(--pink), var(--orange));
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--pink-border); background:var(--pink-light);
+  padding:5px 16px; font-family:'DM Mono',monospace;
+  font-size:10px; color:var(--pink); letter-spacing:0.12em;
+  text-transform:uppercase; margin-bottom:32px; width:fit-content;
+}
+.hero-eyebrow { font-size:12px; color:var(--orange); font-weight:700; letter-spacing:0.06em; margin-bottom:14px; }
+.hero h1 {
+  font-family:'Noto Serif JP',serif; font-size:clamp(26px,7vw,52px);
+  font-weight:700; color:var(--navy); line-height:1.35; margin-bottom:18px;
+}
+.hero h1 span { color:var(--orange); }
+.hero-sub {
+  font-size:13px; color:var(--gray); line-height:1.9;
+  max-width:480px; margin-bottom:44px; font-weight:300;
+}
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:rgba(0,0,0,0.08); max-width:400px; border-radius:4px; overflow:hidden;
+}
+.stat { background:rgba(255,255,255,0.6); padding:16px 10px; text-align:center; }
+.stat-val { display:block; font-family:'DM Mono',monospace; font-size:18px; color:var(--orange); line-height:1; margin-bottom:5px; }
+.stat-label { font-size:10px; color:var(--gray); line-height:1.4; }
+
+/* SECTION */
+.section { padding:72px 28px; }
+.sec-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--orange); letter-spacing:0.18em; text-transform:uppercase; margin-bottom:10px; }
+.sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(22px,5vw,32px); font-weight:700; line-height:1.35; margin-bottom:16px; color:var(--navy); }
+.sec-body { font-size:14px; line-height:1.9; color:var(--gray); font-weight:300; }
+
+/* FUNNEL FLOW */
+.funnel { background:var(--white); }
+.funnel-flow {
+  margin-top:28px; display:flex; flex-direction:column; gap:0;
+}
+.funnel-step {
+  display:grid; grid-template-columns:48px 1fr; gap:14px; align-items:start;
+  position:relative; padding-bottom:8px;
+}
+.funnel-left { display:flex; flex-direction:column; align-items:center; }
+.funnel-icon {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0; z-index:1;
+}
+.funnel-icon.sns { background:rgba(99,153,255,0.15); border:1px solid rgba(99,153,255,0.3); }
+.funnel-icon.lp { background:var(--orange-light); border:1px solid var(--orange-border); }
+.funnel-icon.line { background:rgba(0,185,0,0.1); border:1px solid rgba(0,185,0,0.25); }
+.funnel-icon.cv { background:var(--pink-light); border:1px solid var(--pink-border); }
+
+.funnel-arrow {
+  width:1px; flex:1; background:var(--stone); margin-top:6px;
+  min-height:28px; position:relative;
+}
+
+.funnel-content { padding-top:6px; padding-bottom:20px; }
+.funnel-step:last-child .funnel-content { padding-bottom:0; }
+.funnel-tag {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.08em;
+  padding:2px 8px; border-radius:3px; margin-bottom:6px; display:inline-block;
+}
+.funnel-tag.sns { color:#6399FF; background:rgba(99,153,255,0.1); border:1px solid rgba(99,153,255,0.2); }
+.funnel-tag.lp { color:var(--orange); background:var(--orange-light); border:1px solid var(--orange-border); }
+.funnel-tag.line { color:#00B900; background:rgba(0,185,0,0.08); border:1px solid rgba(0,185,0,0.2); }
+.funnel-tag.cv { color:var(--pink); background:var(--pink-light); border:1px solid var(--pink-border); }
+.funnel-content h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+.funnel-content p { font-size:13px; color:var(--gray); line-height:1.7; }
+
+.problem-box {
+  margin-top:4px; padding:10px 12px;
+  background:#FFF5F0; border:1px solid rgba(224,120,48,0.2); border-radius:4px;
+  font-size:12px; color:#A03010; line-height:1.7;
+}
+.problem-box strong { font-weight:700; }
+
+/* STRUCTURE */
+.structure { background:var(--cream); }
+.sections-list { display:flex; flex-direction:column; gap:10px; margin-top:28px; }
+.sec-item {
+  background:var(--white); border:1px solid var(--stone); border-radius:6px;
+  overflow:hidden;
+}
+.sec-item-header {
+  padding:14px 18px; display:grid;
+  grid-template-columns:32px 1fr auto; gap:12px; align-items:center;
+}
+.sec-num {
+  font-family:'DM Mono',monospace; font-size:12px;
+  color:var(--orange); opacity:0.7; text-align:center;
+}
+.sec-item-title { font-size:14px; font-weight:700; color:var(--navy); }
+.sec-purpose {
+  font-family:'DM Mono',monospace; font-size:10px; padding:2px 8px;
+  border-radius:3px; white-space:nowrap;
+}
+.sec-purpose.trust { color:var(--orange); background:var(--orange-light); border:1px solid var(--orange-border); }
+.sec-purpose.cv { color:var(--pink); background:var(--pink-light); border:1px solid var(--pink-border); }
+.sec-purpose.info { color:#6399FF; background:rgba(99,153,255,0.1); border:1px solid rgba(99,153,255,0.2); }
+.sec-item-body {
+  padding:12px 18px; border-top:1px solid var(--stone);
+  background:#FDFAF5; font-size:12px; color:var(--gray); line-height:1.7;
+}
+
+/* CV STRATEGY */
+.cv-strategy { background:var(--white); }
+.cv-points { display:flex; flex-direction:column; gap:10px; margin-top:24px; }
+.cv-point {
+  display:grid; grid-template-columns:32px 1fr; gap:12px;
+  padding:16px 18px; background:var(--warm);
+  border:1px solid var(--stone); border-left:3px solid var(--orange); align-items:start;
+}
+.cv-icon { font-size:18px; text-align:center; margin-top:1px; }
+.cv-point h3 { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.cv-point p { font-size:12px; color:var(--gray); line-height:1.7; }
+
+/* ESTIMATE */
+.estimate { background:var(--cream); }
+.estimate-box { margin-top:24px; border:1px solid var(--stone); background:var(--white); border-radius:8px; overflow:hidden; }
+.estimate-header {
+  padding:18px 22px; border-bottom:1px solid var(--stone);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:8px; background:var(--navy);
+}
+.estimate-header h3 { font-size:15px; font-weight:700; color:var(--white); }
+.estimate-price { font-family:'Noto Serif JP',serif; font-size:26px; font-weight:700; color:#FFB87A; line-height:1; }
+.estimate-price small { font-family:'Noto Sans JP',sans-serif; font-size:11px; color:rgba(255,255,255,0.5); margin-left:4px; }
+.estimate-rows { padding:14px 22px; }
+.estimate-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 0; border-bottom:1px solid var(--stone); font-size:13px;
+}
+.estimate-row:last-child { border-bottom:none; }
+.estimate-row-label { color:var(--gray); }
+.estimate-row-val { font-family:'DM Mono',monospace; font-size:12px; color:var(--navy); }
+.estimate-note {
+  margin:0 22px 18px; padding:12px 14px;
+  background:var(--orange-light); border:1px solid var(--orange-border);
+  border-radius:4px; font-size:12px; color:#904010; line-height:1.7;
+}
+
+/* PORTFOLIO */
+.portfolio { background:var(--navy); padding:72px 28px; }
+.portfolio .sec-title { color:var(--white); }
+.portfolio-links { display:flex; flex-direction:column; gap:1px; margin-top:24px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; }
+.portfolio-link {
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(255,255,255,0.04); padding:16px 20px; text-decoration:none; transition:background 0.2s;
+}
+.portfolio-link:hover { background:rgba(255,255,255,0.08); }
+.portfolio-link h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.portfolio-link p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); }
+.p-arrow { color:#FFB87A; font-size:16px; }
+
+/* CTA */
+.cta { background:var(--warm); padding:72px 28px; text-align:center; }
+.cta-box {
+  background:var(--white); border:1px solid var(--stone); border-radius:8px;
+  padding:36px 24px; margin-top:28px; position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--orange), var(--pink));
+}
+.cta-name { font-family:'Noto Serif JP',serif; font-size:22px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.cta-role { font-family:'DM Mono',monospace; font-size:11px; color:var(--gray); margin-bottom:20px; }
+.cta-divider { height:1px; background:var(--stone); margin:18px 0; }
+.cta-message { font-size:13px; color:var(--gray); line-height:1.9; }
+
+footer { background:var(--navy); border-top:1px solid rgba(255,255,255,0.06); padding:18px 28px; text-align:center; }
+footer p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.2); }
+
+/* PC */
+@media (min-width:768px) {
+  .hero { padding:100px 64px; }
+  .section,.portfolio,.cta { padding:96px 64px; }
+  .cv-points { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .portfolio-links { display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .cta-box { max-width:520px; margin:28px auto 0; padding:48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-top"></div>
+  <div class="hero-badge">Pcube 様　制作提案書</div>
+  <div class="hero-eyebrow">結婚相談所 / ファネルLP（クッションページ）制作提案</div>
+  <h1>「ページを作る」ではなく、<br><span>「LINE登録率を上げる」</span><br>設計をご提案します。</h1>
+  <p class="hero-sub">SNSから流入したユーザーが、迷わず・安心して・自然にLINE登録へ進める。その導線をユーザー心理から逆算して設計します。</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">SNS</span><span class="stat-label">→LINE<br>導線設計</span></div>
+    <div class="stat"><span class="stat-val">10万</span><span class="stat-label">概算見積もり<br>（税込）</span></div>
+    <div class="stat"><span class="stat-val">5/7</span><span class="stat-label">納期<br>対応可</span></div>
+  </div>
+</section>
+
+<!-- FUNNEL FLOW -->
+<section class="section funnel">
+  <div class="sec-label">Funnel Analysis</div>
+  <h2 class="sec-title">現状の課題と<br>解決の流れ</h2>
+  <p class="sec-body">今回の案件を、SNSからLINE登録までの「導線」として整理します。どこに課題があり、クッションページが何を解決するかを明確にします。</p>
+  <div class="funnel-flow">
+    <div class="funnel-step">
+      <div class="funnel-left">
+        <div class="funnel-icon sns">📱</div>
+        <div class="funnel-arrow"></div>
+      </div>
+      <div class="funnel-content">
+        <span class="funnel-tag sns">STEP 1 — SNS</span>
+        <h3>SNS投稿・広告</h3>
+        <p>Instagram・TikTok・X等からユーザーが流入。この時点でユーザーの温度感はさまざまです。</p>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-left">
+        <div class="funnel-icon lp">📄</div>
+        <div class="funnel-arrow"></div>
+      </div>
+      <div class="funnel-content">
+        <span class="funnel-tag lp">STEP 2 — クッションページ ← ここを制作</span>
+        <h3>ファネルLP（クッションページ）</h3>
+        <p>サービスの価値・安心感・登録メリットを短時間で伝え、行動ハードルを下げる中継ページ。</p>
+        <div class="problem-box">
+          <strong>現状の課題：</strong>SNSから直接LINEへ誘導すると「どのリンクを押せばよいか分からない」「次の行動を取りづらい」という行動ハードルが発生し、離脱につながっています。
+        </div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-left">
+        <div class="funnel-icon line">💬</div>
+        <div class="funnel-arrow"></div>
+      </div>
+      <div class="funnel-content">
+        <span class="funnel-tag line">STEP 3 — LINE登録</span>
+        <h3>LINE友だち追加</h3>
+        <p>クッションページでの安心感・納得感を経て、自然にLINE登録へ進む流れを設計します。</p>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-left">
+        <div class="funnel-icon cv">💕</div>
+      </div>
+      <div class="funnel-content">
+        <span class="funnel-tag cv">STEP 4 — コンバージョン</span>
+        <h3>無料相談・問い合わせ</h3>
+        <p>LINE上でのやり取りを通じて、無料相談・入会へとつなげます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE STRUCTURE -->
+<section class="section structure">
+  <div class="sec-label">Page Structure</div>
+  <h2 class="sec-title">ページ構成案</h2>
+  <p class="sec-body">「ユーザーが迷わない・安心できる・自然に登録したくなる」を設計の軸に、各セクションの役割を明確にした構成をご提案します。</p>
+  <div class="sections-list">
+    <div class="sec-item">
+      <div class="sec-item-header">
+        <div class="sec-num">01</div>
+        <div class="sec-item-title">ファーストビュー（FV）</div>
+        <span class="sec-purpose trust">信頼形成</span>
+      </div>
+      <div class="sec-item-body">SNSからの流入温度に合わせたコピー設計。「このページは何か・自分に関係があるか」を3秒で伝えます。登録を急かさず、まず安心させることを優先します。</div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-item-header">
+        <div class="sec-num">02</div>
+        <div class="sec-item-title">悩み・共感セクション</div>
+        <span class="sec-purpose trust">共感獲得</span>
+      </div>
+      <div class="sec-item-body">「こんなことで悩んでいませんか？」でユーザーの悩みに寄り添い、「自分のことだ」と感じさせます。検討期間のある結婚相談所では共感設計が離脱防止に直結します。</div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-item-header">
+        <div class="sec-num">03</div>
+        <div class="sec-item-title">サービス・登録メリット</div>
+        <span class="sec-purpose info">価値訴求</span>
+      </div>
+      <div class="sec-item-body">LINE登録するとどんな良いことがあるか・サービスの特徴・他社との違いをわかりやすく整理。「登録したら損はない」と感じさせる構成にします。</div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-item-header">
+        <div class="sec-num">04</div>
+        <div class="sec-item-title">安心・信頼ポイント</div>
+        <span class="sec-purpose trust">不安解消</span>
+      </div>
+      <div class="sec-item-body">実績・口コミ・よくある質問などで「怪しくない・安全」という不安を先回りして解消。結婚相談所は特に信頼感が成否を分けます。</div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-item-header">
+        <div class="sec-num">05</div>
+        <div class="sec-item-title">CTA（LINE登録ボタン）</div>
+        <span class="sec-purpose cv">CV獲得</span>
+      </div>
+      <div class="sec-item-body">迷わず押せるボタン文言・配置設計。「まずは無料で〇〇する」のような心理的ハードルの低い表現を使い、複数箇所に適切に配置します。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CV STRATEGY -->
+<section class="section cv-strategy">
+  <div class="sec-label">CV Strategy</div>
+  <h2 class="sec-title">LINE登録率を上げる<br>4つの設計原則</h2>
+  <p class="sec-body">単なるページ制作ではなく、登録率向上を意識した設計観点をご提案します。</p>
+  <div class="cv-points">
+    <div class="cv-point">
+      <div class="cv-icon">🤝</div>
+      <div><h3>売り込まず、寄り添う設計</h3><p>結婚相談所は検討期間が長い商材です。「登録してください」より「まず話を聞いてみよう」と思わせる温度感のコピー・構成を優先します。</p></div>
+    </div>
+    <div class="cv-point">
+      <div class="cv-icon">📱</div>
+      <div><h3>スマホファーストでCV最大化</h3><p>SNS流入はスマホがほぼ100%。スクロール離脱を防ぐ文字量・画像比率・ボタンサイズを徹底的にスマホ基準で設計します。</p></div>
+    </div>
+    <div class="cv-point">
+      <div class="cv-icon">⚡</div>
+      <div><h3>短いスクロールで完結させる</h3><p>クッションページは長すぎると離脱します。「信頼→共感→価値→行動」の流れを最短距離で設計し、読了率とCV率を両立します。</p></div>
+    </div>
+    <div class="cv-point">
+      <div class="cv-icon">🎯</div>
+      <div><h3>CTAは「迷わせない」文言設計</h3><p>「登録する」ではなく「まず無料で相談してみる」のように、ユーザーの心理的抵抗を下げる文言とボタンカラー設計を行います。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="section estimate">
+  <div class="sec-label">Estimate</div>
+  <h2 class="sec-title">概算見積もり</h2>
+  <p class="sec-body">ご提示の報酬10万円（税込）での対応を想定しております。納品形式（JPGデザインデータのみ / HTML・CSSコーディング込み）によって調整します。</p>
+  <div class="estimate-box">
+    <div class="estimate-header">
+      <h3>ファネルLP（クッションページ）制作</h3>
+      <div class="estimate-price">10万円<small>税込・相談可</small></div>
+    </div>
+    <div class="estimate-rows">
+      <div class="estimate-row"><span class="estimate-row-label">導線設計・ページ構成案</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">デザイン制作（スマホファースト）</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">コピーライティング支援</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">HTML/CSSコーディング</span><span class="estimate-row-val">※要確認</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">LINE登録ボタン設置</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">納期目安</span><span class="estimate-row-val">5月7日対応可</span></div>
+    </div>
+    <div class="estimate-note">※納品形式（JPGデザインデータのみ / HTML・CSSコーディング込み）を確認後、詳細見積もりをご提示します。コーディング込みの場合も報酬範囲内での対応を目指します。</div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">実績・ポートフォリオ</h2>
+  <div class="portfolio-links">
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>LP・コーポレートサイト実績</h4><p>kairos-portfolio</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>Webサイト・HP実装実績</h4><p>writeful.academy</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <h2 class="sec-title" style="text-align:center;color:var(--navy)">まず、お話しさせてください。</h2>
+  <p class="sec-body" style="text-align:center;max-width:460px;margin:0 auto">納品形式・素材の有無・詳細な構成についてご確認のうえ、5月7日の納期に向けてすぐに着手できます。</p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">「ページを作るだけ」ではなく、SNS流入からLINE登録までの導線をユーザー心理から設計することを得意としております。登録率改善まで意識してご提案できるパートナーとして、ぜひご一緒できますと幸いです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for Pcube様</p>
+</footer>
+
+</body>
+</html>
